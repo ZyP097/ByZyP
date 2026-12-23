@@ -7,8 +7,8 @@ import webpush from 'web-push';
 const TOKEN = process.env.METAAPI_TOKEN, ACC = process.env.METAAPI_ACCOUNT;
 const REGION = (process.env.METAAPI_REGION || 'new-york').trim();
 const KEY = process.env.BYZYP_KEY;
-const SUPA = 'https://bskujbfaynbeqjonqydb.supabase.co';
-const SUPA_KEY = 'sb_publishable_iFv52BsojpLXTxuBzqGU1Q_cCFVZUAX';
+const SUPA = 'https://wyyazdsbmuyzecefqmef.supabase.co';
+const SUPA_KEY = 'sb_publishable_tffsFCzTF7D246Bvl1oNaA_0wpug9yp';
 if (!TOKEN || !ACC || !KEY) { console.log('MT5: secrets missing (METAAPI_TOKEN / METAAPI_ACCOUNT / BYZYP_KEY) — skipped.'); process.exit(0); }
 
 const API = `https://mt-client-api-v1.${REGION}.agiliumtrade.ai/users/current/accounts/${ACC}`;

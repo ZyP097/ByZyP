@@ -39,8 +39,8 @@ const okSub = (x) => { try { if (!x || !x.endpoint || !x.keys) return false; con
 const KEY = process.env.BYZYP_KEY;
 if (KEY) {
   try {
-    const r = await fetch('https://bskujbfaynbeqjonqydb.supabase.co/rest/v1/rpc/get_push_subs', { method: 'POST', signal: AbortSignal.timeout(15000),
-      headers: { apikey: 'sb_publishable_iFv52BsojpLXTxuBzqGU1Q_cCFVZUAX', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_secret: KEY.trim() }) });
+    const r = await fetch('https://wyyazdsbmuyzecefqmef.supabase.co/rest/v1/rpc/get_push_subs', { method: 'POST', signal: AbortSignal.timeout(15000),
+      headers: { apikey: 'sb_publishable_tffsFCzTF7D246Bvl1oNaA_0wpug9yp', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_secret: KEY.trim() }) });
     if (r.ok) { const j = await r.json(); subs = (Array.isArray(j) ? j : []).filter(okSub); subs.forEach(x => accEp.add(x.endpoint)); console.log('subscriptions from account:', subs.length); }
     else console.log('account lookup failed: HTTP', r.status);
   } catch (e) { console.log('account lookup failed:', e.message); }
@@ -64,8 +64,8 @@ let nOk = 0, nFail = 0;   // totals for the last log line
 let all = [];
 if (KEY) {
   try {
-    const r = await fetch('https://bskujbfaynbeqjonqydb.supabase.co/rest/v1/rpc/get_all_push', { method: 'POST', signal: AbortSignal.timeout(15000),
-      headers: { apikey: 'sb_publishable_iFv52BsojpLXTxuBzqGU1Q_cCFVZUAX', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_secret: KEY.trim() }) });
+    const r = await fetch('https://wyyazdsbmuyzecefqmef.supabase.co/rest/v1/rpc/get_all_push', { method: 'POST', signal: AbortSignal.timeout(15000),
+      headers: { apikey: 'sb_publishable_tffsFCzTF7D246Bvl1oNaA_0wpug9yp', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_secret: KEY.trim() }) });
     if (r.ok) { const j = await r.json(); all = Array.isArray(j) ? j : []; } else console.log('all-users lookup failed: HTTP', r.status);
   } catch (e) { console.log('all-users lookup failed:', e.message); }
 }

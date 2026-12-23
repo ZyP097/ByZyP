@@ -1,7 +1,7 @@
 /* ===== By ZyP · Supabase bridge (same API the app already uses) ===== */
 (function(){
-  var SB_URL = 'https://bskujbfaynbeqjonqydb.supabase.co';
-  var SB_KEY = 'sb_publishable_iFv52BsojpLXTxuBzqGU1Q_cCFVZUAX';
+  var SB_URL = 'https://wyyazdsbmuyzecefqmef.supabase.co';
+  var SB_KEY = 'sb_publishable_tffsFCzTF7D246Bvl1oNaA_0wpug9yp';
   var gate = document.getElementById('authGate');
   function msg(t){ document.getElementById('authMsg').textContent = t || ''; }
   /* mesajele serverului vin în engleză: le spunem pe românește, simplu */

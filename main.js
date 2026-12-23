@@ -3130,7 +3130,7 @@
 
   /* ===== 📸 Poză: analiză AI a unei capturi de grafic (Supabase Edge Function → Claude vision) ===== */
   var shotHist = [], photoSt = { busy:false, err:null, setup:false, img:null, res:null, ctx:'', fromHist:null, tg:{ lv:true, us:true, sc:true } };
-  var PH_FN = 'https://bskujbfaynbeqjonqydb.supabase.co/functions/v1/analyze-chart', PH_KEY = 'sb_publishable_iFv52BsojpLXTxuBzqGU1Q_cCFVZUAX';
+  var PH_FN = 'https://wyyazdsbmuyzecefqmef.supabase.co/functions/v1/analyze-chart', PH_KEY = 'sb_publishable_tffsFCzTF7D246Bvl1oNaA_0wpug9yp';
   function phNum(v){ return (v == null || v === '' || isNaN(+v)) ? null : +v; }
   function phEsc(t){ return String(t == null ? '' : t).replace(/[&<>]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]; }); }
   function phIsGold(r){ return /XAU|GOLD|AUR/i.test((r && r.symbol) || '') || (r && !r.symbol && r.price_now > 1500 && r.price_now < 9000); }
