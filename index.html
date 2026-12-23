@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="By ZyP">
+<meta name="theme-color" content="#050505">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://bskujbfaynbeqjonqydb.supabase.co wss://bskujbfaynbeqjonqydb.supabase.co wss://stream.binance.com:9443 https://api.binance.com https://data-api.binance.vision https://api.coingecko.com https://min-api.cryptocompare.com https://api.rss2json.com https://eth.blockscout.com https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://cloudflare-eth.com https://cointelegraph.com; frame-src https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="boot.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<title>By ZyP · Planul tău de sală, mâncare și suplimente</title>
+<meta name="description" content="Aplicație gratuită în română pentru începători la sală: plan de antrenament pe nivelul tău, mâncare explicată simplu, suplimente la ora ta și clasament cu prietenii.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="By ZyP">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="By ZyP · Planul tău de sală, mâncare și suplimente">
+<meta property="og:description" content="Plan de antrenament pe nivelul tău, mâncare explicată simplu, suplimente la ora ta și clasament cu prietenii. Gratuit, în română.">
+<meta property="og:image" content="https://zyp097.github.io/ByZyP/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="By ZyP, aplicația ta de sală">
+<meta property="og:url" content="https://zyp097.github.io/ByZyP/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="By ZyP · Planul tău de sală, mâncare și suplimente">
+<meta name="twitter:description" content="Plan de antrenament pe nivelul tău, mâncare explicată simplu, suplimente la ora ta și clasament cu prietenii.">
+<meta name="twitter:image" content="https://zyp097.github.io/ByZyP/og.png">
+
+<link rel="stylesheet" href="leaflet.css?v=1">
+<link rel="stylesheet" href="app.css?v=31">
+</head>
+<body>
+<div id="authGate" class="auth-gate" style="display:none;">
+  <div class="auth-box">
+    <div class="sp-core auth-logo">↗</div>
+    <div class="sp-title" style="margin-top:18px;">BY ZYP</div>
+    <div class="auth-pitch" style="max-width:300px;margin:10px auto 4px;font-size:14px;line-height:1.45;color:var(--text-dim);text-align:center;">Aplicația ta de sală, gratuită: plan de antrenament pe nivelul tău, mâncare explicată simplu, suplimente la ora ta și clasament cu prietenii.</div>
+    <div class="auth-sub" id="authSub">Intră în contul tău</div>
+    <input type="email" id="authEmail" placeholder="Email" autocomplete="email">
+    <div class="pw-wrap"><input type="password" id="authPass" placeholder="Parolă (minim 8 caractere)" autocomplete="current-password"><button type="button" class="pw-eye" id="authEye" aria-label="Arată parola">👁</button></div>
+    <button class="primary-btn" id="authLogin">Intră</button>
+    <button class="ghost-btn" id="authSignup">Creează cont nou</button>
+    <button class="ghost-btn" id="authForgot" style="border:0;color:var(--text-dim);font-size:13px;">Ai uitat parola?</button>
+    <div class="auth-msg" id="authMsg"></div>
+    <div style="max-width:300px;margin:12px auto 0;font-size:12px;line-height:1.4;color:var(--text-faint);text-align:center;">Contul îți păstrează progresul pe orice telefon. Creând un cont confirmi că ai cel puțin 16 ani. Nu cerem numele real.</div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox"><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></div>
+<div class="rest-timer" id="restTimer"><b id="rtTime">1:30</b><span id="rtLabel">pauză</span><button id="rtAdd">+15s</button><button id="rtStop" aria-label="Oprește pauza">✕</button></div>
+<div id="splash" aria-hidden="true">
+  <div class="sp2-glow"></div>
+  <div class="sp2-emblem">
+    <svg class="sp2-ring" viewBox="0 0 200 200">
+      <defs><linearGradient id="sp2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4FF8A"/><stop offset=".5" stop-color="#A3FF12"/><stop offset="1" stop-color="#8C6424"/></linearGradient></defs>
+      <circle cx="100" cy="100" r="94" fill="none" stroke="url(#sp2g)" stroke-width="1.2" pathLength="100"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(163,255,18,.25)" stroke-width="0.6" pathLength="100"/>
+    </svg>
+    <div class="sp2-icon"><i></i></div>
+  </div>
+  <div class="sp2-title"><span>B</span><span>y</span><span>&nbsp;</span><span>Z</span><span>y</span><span>P</span></div>
+  <div class="sp2-rule"><i></i></div>
+  <div class="sp2-greet" id="spSub">&nbsp;</div>
+  <div class="sp2-date" id="spDate">&nbsp;</div>
+</div>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div style="min-width:0;overflow:hidden;">
+        <h1 id="headerName" style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">By ZyP</h1>
+        <div class="brand-sub" id="headerSub">planul tău, zi de zi</div>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Schimbă tema: luminoasă sau întunecată">◐</button>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section class="view active" id="view-today">
+      <div class="card hero-today">
+        <div class="ht-glow"></div>
+        <div class="ht-top">
+          <div class="ht-left">
+            <div class="ht-l">Ziua <b id="dayNum">1</b> din viața nouă</div>
+            <div class="today-title">Misiunea de azi</div>
+            <div class="today-date" id="todayDate"></div>
+          </div>
+          <div class="ring-wrap big">
+            <svg width="108" height="108" viewBox="0 0 108 108">
+              <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--gold)"/></linearGradient></defs>
+              <circle cx="54" cy="54" r="46" fill="none" stroke="var(--line)" stroke-width="8"/>
+              <circle class="ring-fg" id="ringFg" cx="54" cy="54" r="46" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+                stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/>
+            </svg>
+            <div class="ring-txt"><div><b id="ringPct">0%</b><span id="ringTxt">0/5</span></div></div>
+          </div>
+        </div>
+        <div class="ht-quote" id="dayQuote"></div>
+        <div class="ht-stats">
+          <div><span>🔥</span><b id="streakNum">0</b><em>zile perfecte<br>la rând</em></div>
+          <div><span>🚭</span><b id="smokeFree">0</b><em>zile la rând<br>fără țigări</em></div>
+          <div><span>🏆</span><b id="bestNum">0</b><em>recordul<br>tău</em></div>
+        </div>
+        <div class="today-progress" id="todayProgress"></div>
+        <button class="bg-recent" id="bgRecent" type="button" style="display:none;" aria-label="Vezi insignele mele"></button>
+      </div>
+
+      <div class="news-alert" id="newsAlert" style="display:none;"></div>
+
+      <div class="sec-h">Obiceiurile de azi</div>
+      <div id="todayHabits"></div>
+      <div class="perfect-day" id="perfectDay" style="display:none;">🏆 Zi perfectă! Toate bifate, ziua intră la șir.</div>
+
+      <div class="sec-h">Planul zilei</div>
+      <div class="plan-tiles" id="planTiles"></div>
+
+      <div class="sec-h" id="suppTitle">💊 Suplimente</div>
+      <div class="card" id="suppCard"></div>
+
+      <div class="sec-h">Cifrele tale</div>
+      <div class="dash-row">
+        <div class="dash-card" data-g="weight">
+          <div class="dash-ic">⚖️</div>
+          <div class="dash-num" id="dashWeight">–</div>
+          <div class="dash-label" id="dashWeightDelta">greutate</div>
+        </div>
+        <div class="dash-card" data-g="worth">
+          <div class="dash-ic">💼</div>
+          <div class="dash-num" id="dashWorth">–</div>
+          <div class="dash-label">avere totală</div>
+        </div>
+        <div class="dash-card" data-g="trading">
+          <div class="dash-ic">📈</div>
+          <div class="dash-num" id="dashTrading">–</div>
+          <div class="dash-label">trading luna asta</div>
+        </div>
+      </div>
+
+      <div class="card gr-card">
+        <div class="card-title">Cum ai crescut</div>
+        <div class="day-pills g-pills" id="gPills">
+          <button class="day-pill" data-g="habits">✅ Obiceiuri</button>
+          <button class="day-pill" data-g="worth">💼 Avere</button>
+          <button class="day-pill" data-g="trading">📈 Trading</button>
+          <button class="day-pill" data-g="weight">⚖️ Greutate</button>
+        </div>
+        <div class="g-head">
+          <div><div class="g-val" id="gVal">–</div><div class="g-sub" id="gSub"></div></div>
+          <div class="g-delta" id="gDelta"></div>
+        </div>
+        <div class="g-chart" id="gChart"></div>
+        <div class="eq-axis"><span id="gFrom"></span><span id="gTo"></span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Jurnalul zilei</div>
+        <div class="field-row">
+          <label>⚖️ Greutate azi (kg)</label>
+          <input type="text" id="weightInput" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="0.0">
+        </div>
+        <div class="photo-row">
+          <div id="photoThumbWrap"><div class="photo-placeholder">📷</div></div>
+          <div class="photo-label">Poză de progres pentru azi</div>
+          <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;">
+          <button class="theme-btn" id="photoBtn" aria-label="Adaugă o poză" style="width:auto;padding:0 12px;">+</button>
+        </div>
+        <div class="note-wrap"><textarea id="todayNote" placeholder="✍️ Cum a fost ziua? Ce a mers bine, ce a fost greu…" rows="2"></textarea></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ultimele 5 săptămâni</div>
+        <div class="hm-days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="heatmap" id="heatmap"></div>
+        <div class="hm-legend"><span>mai puțin</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l5"></i><span>5/5</span></div>
+        <button class="past-toggle" id="pastToggle" style="margin-top:14px;">Arată zilele trecute</button>
+        <div class="past-days" id="pastDaysCard" style="margin-top:10px;"><div id="pastDaysList"></div></div>
+      </div>
+      <div class="confetti" id="confetti"></div>
+    </section>
+
+    <!-- SPORT -->
+    <section class="view" id="view-sport">
+      <div class="seg" id="sportSeg">
+        <button class="seg-btn active" data-sseg="plan"><span class="sg-i" aria-hidden="true">📅</span>Program</button>
+        <button class="seg-btn" data-sseg="gym"><span class="sg-i" aria-hidden="true">🏋️</span>Sală</button>
+        <button class="seg-btn" data-sseg="rec"><span class="sg-i" aria-hidden="true">😴</span>Recuperare</button>
+        <button class="seg-btn" data-sseg="coach"><span class="sg-i" aria-hidden="true">🧠</span>Antrenor</button>
+      </div>
+
+      <div data-sseg-card="rec"><div id="recRoot"></div></div>
+      <div data-sseg-card="coach"><div id="coachRoot"></div></div>
+
+      <div data-sseg-card="plan">
+        <div class="card sp-today" id="spToday"></div>
+        <div class="card">
+          <div class="card-title">Programul tău</div>
+          <div class="day-pills" id="phasePills">
+            <button class="day-pill" data-phase="5">2 zile · Tot corpul</button>
+            <button class="day-pill" data-phase="3">3 zile · Tot corpul</button>
+            <button class="day-pill" data-phase="4">4 zile · Sus/Jos</button>
+            <button class="day-pill" data-phase="1">5 zile · Lu–Vi</button>
+            <button class="day-pill" data-phase="2">6 zile · Lu–Sâ</button>
+            <button class="day-pill" data-phase="6">🏠 Acasă · gantere</button>
+          </div>
+          <div class="hint" style="margin:10px 0 6px;font-weight:700;color:var(--text-dim);">Nivelul tău</div>
+          <div class="day-pills" id="lvlPills">
+            <button class="day-pill" data-lvl="easy">🟢 Ușor</button>
+            <button class="day-pill" data-lvl="mid">🟡 Mediu</button>
+            <button class="day-pill" data-lvl="hard">🔴 Greu</button>
+          </div>
+          <div class="hint" id="lvlHint" style="margin-top:6px;"></div>
+          <div class="lvl-badge" id="lvlBadge"></div>
+          <div class="hint" style="margin-top:0;" id="phaseHint"></div>
+          <button class="yt-btn" id="placeBtn" style="margin-top:10px;width:100%;text-align:left">🎯 Alege-mi tu de unde încep</button>
+        </div>
+        <div class="card">
+          <div class="card-title" id="wkTitle">Săptămâna</div>
+          <div class="wk-nav" id="wkNav"></div>
+          <div class="wk-strip" id="wkStrip"></div>
+          <div id="wkDetail"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Regulile progresului</div>
+          <div class="tl-row"><span class="tl-dot"></span><div><b>Ce rămâne și ce se schimbă</b> — primele două exerciții din fiecare zi rămân aceleași 6 săptămâni, ca să vezi cum crești la ele. Celelalte se schimbă în fiecare săptămână, ca să nu te plictisești</div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div><b>Când pui mai multă greutate</b> — când reușești la toate seriile numărul cel mai mare de repetări din plan, data viitoare pune cu 2,5–5 kg mai mult</div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div><b>1–2 repetări în rezervă</b> — oprește seria când simți că ai mai putea face doar 1–2 repetări</div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div><b>Pauze</b> — 2–3 minute la exercițiile mari (mai mulți mușchi odată), 1–2 minute la cele mici (un singur mușchi)</div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div><b>Somn 7–9 ore și proteine</b> — acolo se construiește mușchiul</div></div>
+        </div>
+      </div>
+
+      <div data-sseg-card="gym">
+        <div class="day-pills wo-pills" id="woPills"></div>
+        <div class="card" id="woCard"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-food">
+      <div class="seg" id="foodSeg">
+        <button class="seg-btn active" data-fseg="calc"><span class="sg-i" aria-hidden="true">🍽️</span>Azi</button>
+        <button class="seg-btn" data-fseg="plan"><span class="sg-i" aria-hidden="true">📖</span>Reguli</button>
+        <button class="seg-btn" data-fseg="menu"><span class="sg-i" aria-hidden="true">📅</span>Săptămâna</button>
+        <button class="seg-btn" data-fseg="shop"><span class="sg-i" aria-hidden="true">🛒</span>Coș</button>
+        <button class="seg-btn" data-fseg="sweet"><span class="sg-i" aria-hidden="true">🍫</span>Desert</button>
+      </div>
+
+      <div class="card nu-card" data-fseg-card="calc" id="nuCard"><div id="nuTop"></div><div id="nuMain"></div></div>
+
+      <div class="card" data-fseg-card="plan">
+        <div class="card-title">Cum mănânci, pe scurt</div>
+        <div class="plan-hero">
+          <div class="plan-name">Mâncare simplă, adevărată</div>
+          <div class="plan-why"><b>1.</b> Mănâncă mâncare gătită din lucruri simple: carne, pește, ouă, orez, cartofi, legume, fructe.<br><b>2.</b> La fiecare masă pune ceva cu proteină (carne, ouă, iaurt, brânză). Ea îți ține mușchii.<br><b>3.</b> Jumătate din farfurie să fie legume sau salată.<br><b>4.</b> Bea apă, nu sucuri.<br><b>5.</b> Dulciurile și fast-food-ul rămân rar, nu zilnic.<br><br>Atât. Restul îl socotește aplicația pentru tine, la „Azi”.</div>
+        </div>
+      </div>
+
+      <div class="card" data-fseg-card="plan">
+        <div class="card-title">Câtă proteină îți trebuie</div>
+        <div id="proteinBox"></div>
+        <div class="hint">Proteina e în carne, pește, ouă, iaurt și brânză. Se calculează singură din greutatea ta. Împarte-o la toate mesele, nu toată odată.</div>
+      </div>
+
+      <div class="card" data-fseg-card="plan">
+        <div class="card-title">Farfuria ta</div>
+        <div class="plate">
+          <div class="plate-circle">
+            <div class="pl-veg">½<br><small>legume</small></div>
+            <div class="pl-pro">¼<br><small>proteină</small></div>
+            <div class="pl-carb">¼<br><small>garnitură</small></div>
+          </div>
+          <ul class="food-list" style="flex:1;">
+            <li><b>Jumătate</b> legume sau salată</li>
+            <li><b>Un sfert</b> proteină: pui, pește, ouă, lactate, năut</li>
+            <li><b>Un sfert</b> garnitură (carbohidrați): orez, ovăz, cartofi, paste integrale</li>
+            <li>Plus puțin <b>ulei de măsline</b> sau nuci</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" data-fseg-card="plan">
+        <div class="card-title">Ziua ta de mâncare</div>
+        <div class="tl-row"><span class="tl-dot"></span><div><b>Dimineața</b> — mic dejun cu proteină, lângă prima cafea</div></div>
+        <div class="tl-row"><span class="tl-dot"></span><div><b>Prânz</b> — masa cea mai mare, după modelul farfuriei</div></div>
+        <div class="tl-row"><span class="tl-dot"></span><div><b>Gustare</b> — cu 1–2 ore înainte de sală sau alergat</div></div>
+        <div class="tl-row"><span class="tl-dot"></span><div><b>Seara</b> — proteină + legume, după antrenament</div></div>
+        <div class="hint">Cam 3–4 ore între mese. Apă plată sau minerală la fiecare masă.</div>
+      </div>
+
+      <div class="card" data-fseg-card="plan">
+        <div class="card-title">Mai mult / mai puțin</div>
+        <div class="mm2">
+          <div><div class="mm2-h pos">Mai mult</div><ul class="food-list"><li>Legume, fructe întregi</li><li>Pește de 2× pe săptămână</li><li>Leguminoase (năut, fasole)</li><li>Cereale integrale</li><li>Ulei de măsline, nuci</li></ul></div>
+          <div><div class="mm2-h neg">Mai puțin</div><ul class="food-list"><li>Zahăr și dulciuri</li><li>Sucuri, chiar „naturale”</li><li>Carne roșie, mezeluri</li><li>Prăjeli, fast-food</li><li>Mâncare gata făcută, din pungă</li></ul></div>
+        </div>
+      </div>
+
+      <div class="card" data-fseg-card="menu">
+        <div class="card-title">Meniu 7 zile</div>
+        <div class="hint" style="margin:0 0 10px;">💶 Țintă de buget: sub 10 € pe zi. Estimat 6–8 € pe zi (aprox. 45–55 € pe săptămână), cu prețuri medii din Spania. Gătești doar la aragaz.</div>
+        <div class="day-pills" id="dayPills"></div>
+        <div id="menuDays"><div class="mm-day" data-day="Luni"><div class="mm-dayname">Luni</div><div class="mm-row"><span class="mm-slot">Dimineața</span><span class="mm-food">Omletă din 3 ouă cu spanac și roșii + pâine integrală</span><span class="mm-p">~25g</span></div><div class="mm-row"><span class="mm-slot">Prânz</span><span class="mm-food">Piept de pui la tigaie + bulgur sau orez + salată cu ulei de măsline</span><span class="mm-p">~40g</span></div><div class="mm-row"><span class="mm-slot">Gustare</span><span class="mm-food">Iaurt natural + o banană</span><span class="mm-p">~20g</span></div><div class="mm-row"><span class="mm-slot">Seara</span><span class="mm-food">Pulpe de pui la tigaie + legume sote</span><span class="mm-p">~35g</span></div></div><div class="mm-day" data-day="Marți"><div class="mm-dayname">Marți</div><div class="mm-row"><span class="mm-slot">Dimineața</span><span class="mm-food">Iaurt natural + ovăz + banană</span><span class="mm-p">~25g</span></div><div class="mm-row"><span class="mm-slot">Prânz</span><span class="mm-food">Paste integrale cu ton, roșii și măsline</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-slot">Gustare</span><span class="mm-food">Brânză de vaci + castravete</span><span class="mm-p">~20g</span></div><div class="mm-row"><span class="mm-slot">Seara</span><span class="mm-food">Pulpe de pui înăbușite la oală + cartofi fierți + salată</span><span class="mm-p">~35g</span></div></div><div class="mm-day" data-day="Miercuri"><div class="mm-dayname">Miercuri</div><div class="mm-row"><span class="mm-slot">Dimineața</span><span class="mm-food">3 ouă fierte + feta + roșii + pâine integrală</span><span class="mm-p">~28g</span></div><div class="mm-row"><span class="mm-slot">Prânz</span><span class="mm-food">Pui la tigaie + orez + broccoli</span><span class="mm-p">~40g</span></div><div class="mm-row"><span class="mm-slot">Gustare</span><span class="mm-food">Hummus + morcovi + 2 ouă fierte</span><span class="mm-p">~15g</span></div><div class="mm-row"><span class="mm-slot">Seara</span><span class="mm-food">Tocăniță de năut cu pui și legume</span><span class="mm-p">~35g</span></div></div><div class="mm-day" data-day="Joi"><div class="mm-dayname">Joi</div><div class="mm-row"><span class="mm-slot">Dimineața</span><span class="mm-food">Clătite din ovăz, banană și ouă + iaurt</span><span class="mm-p">~25g</span></div><div class="mm-row"><span class="mm-slot">Prânz</span><span class="mm-food">Orez + 3 ouă + legume sotate + feta</span><span class="mm-p">~30g</span></div><div class="mm-row"><span class="mm-slot">Gustare</span><span class="mm-food">Iaurt natural + ovăz</span><span class="mm-p">~20g</span></div><div class="mm-row"><span class="mm-slot">Seara</span><span class="mm-food">Ton din conservă + orez + salată mare</span><span class="mm-p">~35g</span></div></div><div class="mm-day" data-day="Vineri"><div class="mm-dayname">Vineri</div><div class="mm-row"><span class="mm-slot">Dimineața</span><span class="mm-food">Brânză de vaci + roșii + castraveți + pâine integrală</span><span class="mm-p">~28g</span></div><div class="mm-row"><span class="mm-slot">Prânz</span><span class="mm-food">Chiftele de pui la tigaie + piure + salată</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-slot">Gustare</span><span class="mm-food">Kefir + o banană</span><span class="mm-p">~15g</span></div><div class="mm-row"><span class="mm-slot">Seara</span><span class="mm-food">Salată grecească cu pui</span><span class="mm-p">~35g</span></div></div><div class="mm-day" data-day="Sâmbătă"><div class="mm-dayname">Sâmbătă</div><div class="mm-row"><span class="mm-slot">Dimineața</span><span class="mm-food">Omletă cu ciuperci și brânză</span><span class="mm-p">~28g</span></div><div class="mm-row"><span class="mm-slot">Prânz</span><span class="mm-food">Macrou sau sardine din conservă + cartofi fierți + salată</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-slot">Gustare</span><span class="mm-food">Iaurt + fructe</span><span class="mm-p">~18g</span></div><div class="mm-row"><span class="mm-slot">Seara</span><span class="mm-food">Pui la wok cu legume + orez</span><span class="mm-p">~35g</span></div></div><div class="mm-day" data-day="Duminică"><div class="mm-dayname">Duminică</div><div class="mm-row"><span class="mm-slot">Dimineața</span><span class="mm-food">Ochiuri + roșii + pâine integrală</span><span class="mm-p">~22g</span></div><div class="mm-row"><span class="mm-slot">Prânz</span><span class="mm-food">Masă liberă: o proteină + multe legume</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-slot">Gustare</span><span class="mm-food">Fructe + iaurt</span><span class="mm-p">~8g</span></div><div class="mm-row"><span class="mm-slot">Seara</span><span class="mm-food">Supă de legume + pui sau ou + salată</span><span class="mm-p">~25g</span></div></div></div>
+        <div class="hint">Gramele sunt aproximative (proteine pe masă). Poți schimba zilele între ele cum vrei. Contează să ai proteină și legume la fiecare masă.</div>
+      </div>
+
+      <div class="card" data-fseg-card="menu">
+        <div class="card-title">Alte variante · 42 feluri</div>
+        <div class="day-pills"><button class="day-pill idea-pill" data-idea="Dimineața">Dimineața</button><button class="day-pill idea-pill" data-idea="Prânz">Prânz</button><button class="day-pill idea-pill" data-idea="Gustare">Gustare</button><button class="day-pill idea-pill" data-idea="Seara">Seara</button></div>
+        <div class="idea-group" data-idea-g="Dimineața"><div class="mm-row"><span class="mm-food">Omletă cu spanac, roșii și feta</span><span class="mm-p">~28g</span></div><div class="mm-row"><span class="mm-food">Iaurt natural + ovăz + banană</span><span class="mm-p">~25g</span></div><div class="mm-row"><span class="mm-food">Ouă fierte + roșii + pâine integrală</span><span class="mm-p">~22g</span></div><div class="mm-row"><span class="mm-food">Terci de ovăz făcut cu lapte + nuci + banană</span><span class="mm-p">~18g</span></div><div class="mm-row"><span class="mm-food">Brânză de vaci + roșii + castraveți + pâine integrală</span><span class="mm-p">~28g</span></div><div class="mm-row"><span class="mm-food">Clătite din ovăz și ouă</span><span class="mm-p">~20g</span></div><div class="mm-row"><span class="mm-food">Shakshuka (ouă în sos de roșii cu ardei)</span><span class="mm-p">~22g</span></div><div class="mm-row"><span class="mm-food">Sandviș integral cu ou, ton și salată</span><span class="mm-p">~30g</span></div><div class="mm-row"><span class="mm-food">Ovăz peste noapte cu iaurt și chia</span><span class="mm-p">~22g</span></div><div class="mm-row"><span class="mm-food">Omletă cu ciuperci și brânză</span><span class="mm-p">~28g</span></div></div><div class="idea-group" data-idea-g="Prânz"><div class="mm-row"><span class="mm-food">Piept de pui la tigaie + bulgur + salată</span><span class="mm-p">~40g</span></div><div class="mm-row"><span class="mm-food">Paste integrale cu ton, roșii și măsline</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Orez + 3 ouă + legume sotate</span><span class="mm-p">~25g</span></div><div class="mm-row"><span class="mm-food">Pui + orez + broccoli</span><span class="mm-p">~40g</span></div><div class="mm-row"><span class="mm-food">Bol cu orez, pui, porumb, fasole, salsa</span><span class="mm-p">~40g</span></div><div class="mm-row"><span class="mm-food">Chiftele de pui la tigaie + piure + salată</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Tocăniță de năut cu pui</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Supă cremă de linte + pui la tigaie</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Wrap integral cu pui, hummus și legume</span><span class="mm-p">~32g</span></div><div class="mm-row"><span class="mm-food">Risotto de orez cu pui și ciuperci</span><span class="mm-p">~32g</span></div><div class="mm-row"><span class="mm-food">Carne de vită slabă + cartofi copți + salată (1–2×/săpt.)</span><span class="mm-p">~38g</span></div></div><div class="idea-group" data-idea-g="Gustare"><div class="mm-row"><span class="mm-food">Iaurt natural + o banană</span><span class="mm-p">~20g</span></div><div class="mm-row"><span class="mm-food">Brânză de vaci + castravete</span><span class="mm-p">~20g</span></div><div class="mm-row"><span class="mm-food">2 ouă fierte + un măr</span><span class="mm-p">~13g</span></div><div class="mm-row"><span class="mm-food">Hummus + morcovi + ardei</span><span class="mm-p">~8g</span></div><div class="mm-row"><span class="mm-food">Kefir + o banană</span><span class="mm-p">~10g</span></div><div class="mm-row"><span class="mm-food">Rondele de orez + unt de arahide 100%</span><span class="mm-p">~8g</span></div><div class="mm-row"><span class="mm-food">Ton pe pâine integrală</span><span class="mm-p">~22g</span></div><div class="mm-row"><span class="mm-food">O pară + o felie de pâine</span><span class="mm-p">~7g</span></div><div class="mm-row"><span class="mm-food">Edamame fierte</span><span class="mm-p">~17g</span></div><div class="mm-row"><span class="mm-food">Lapte + banană la blender</span><span class="mm-p">~10g</span></div></div><div class="idea-group" data-idea-g="Seara"><div class="mm-row"><span class="mm-food">Pulpe de pui la tigaie + legume sote</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Pește alb + salată mare cu ulei de măsline</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Salată grecească cu pui</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Pui la wok cu legume + puțin orez</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Omletă cu legume + salată</span><span class="mm-p">~25g</span></div><div class="mm-row"><span class="mm-food">Supă de legume + pui + salată</span><span class="mm-p">~28g</span></div><div class="mm-row"><span class="mm-food">Dovlecei umpluți cu carne de pui</span><span class="mm-p">~30g</span></div><div class="mm-row"><span class="mm-food">Frigărui de pui cu ardei + tzatziki</span><span class="mm-p">~35g</span></div><div class="mm-row"><span class="mm-food">Creveți cu usturoi + legume</span><span class="mm-p">~30g</span></div><div class="mm-row"><span class="mm-food">Ardei umpluți cu orez și carne slabă</span><span class="mm-p">~30g</span></div><div class="mm-row"><span class="mm-food">Sardine + salată de roșii + pâine integrală</span><span class="mm-p">~28g</span></div></div>
+        <div class="hint">Oricare poate înlocui masa din meniul zilei. Gramele de proteină sunt aproximative.</div>
+      </div>
+
+      <div class="card" data-fseg-card="shop">
+        <div class="card-title">Listă de cumpărături</div>
+        <div class="hint" style="margin:0 0 10px;">💶 Coșul pe o săptămână costă cam 45–55 €. Ia pui în pachet mare, ouă la 30 de bucăți, orez și ovăz la kilogram, și conserve de ton. Iese mai ieftin.</div>
+        <div class="gr-progress" id="grProgress"></div>
+        <div class="gr-cat">Proteine</div><div class="gr-item" data-gr="Ouă (30 buc)"><span class="gr-box"></span><span>Ouă (30 buc)</span></div><div class="gr-item" data-gr="Piept de pui"><span class="gr-box"></span><span>Piept de pui</span></div><div class="gr-item" data-gr="Ton sau macrou din conservă"><span class="gr-box"></span><span>Ton sau macrou din conservă</span></div><div class="gr-item" data-gr="Sardine"><span class="gr-box"></span><span>Sardine</span></div><div class="gr-item" data-gr="Brânză de vaci"><span class="gr-box"></span><span>Brânză de vaci</span></div><div class="gr-item" data-gr="Iaurt natural"><span class="gr-box"></span><span>Iaurt natural</span></div><div class="gr-item" data-gr="Feta"><span class="gr-box"></span><span>Feta</span></div><div class="gr-item" data-gr="Kefir"><span class="gr-box"></span><span>Kefir</span></div><div class="gr-item" data-gr="Năut / fasole"><span class="gr-box"></span><span>Năut / fasole</span></div><div class="gr-cat">Carbohidrați buni</div><div class="gr-item" data-gr="Ovăz"><span class="gr-box"></span><span>Ovăz</span></div><div class="gr-item" data-gr="Orez"><span class="gr-box"></span><span>Orez</span></div><div class="gr-item" data-gr="Orez sau bulgur"><span class="gr-box"></span><span>Orez sau bulgur</span></div><div class="gr-item" data-gr="Paste integrale"><span class="gr-box"></span><span>Paste integrale</span></div><div class="gr-item" data-gr="Pâine integrală"><span class="gr-box"></span><span>Pâine integrală</span></div><div class="gr-item" data-gr="Cartofi"><span class="gr-box"></span><span>Cartofi</span></div><div class="gr-cat">Legume și fructe</div><div class="gr-item" data-gr="Spanac"><span class="gr-box"></span><span>Spanac</span></div><div class="gr-item" data-gr="Roșii"><span class="gr-box"></span><span>Roșii</span></div><div class="gr-item" data-gr="Castraveți"><span class="gr-box"></span><span>Castraveți</span></div><div class="gr-item" data-gr="Ardei"><span class="gr-box"></span><span>Ardei</span></div><div class="gr-item" data-gr="Broccoli"><span class="gr-box"></span><span>Broccoli</span></div><div class="gr-item" data-gr="Morcovi"><span class="gr-box"></span><span>Morcovi</span></div><div class="gr-item" data-gr="Ciuperci"><span class="gr-box"></span><span>Ciuperci</span></div><div class="gr-item" data-gr="Salată verde"><span class="gr-box"></span><span>Salată verde</span></div><div class="gr-item" data-gr="Banane"><span class="gr-box"></span><span>Banane</span></div><div class="gr-item" data-gr="Mere"><span class="gr-box"></span><span>Mere</span></div><div class="gr-item" data-gr="Lămâi"><span class="gr-box"></span><span>Lămâi</span></div><div class="gr-cat">Grăsimi bune</div><div class="gr-item" data-gr="Ulei de măsline extravirgin"><span class="gr-box"></span><span>Ulei de măsline extravirgin</span></div><div class="gr-item" data-gr="Nuci"><span class="gr-box"></span><span>Nuci</span></div><div class="gr-item" data-gr="Măsline"><span class="gr-box"></span><span>Măsline</span></div><div class="gr-cat">Extra</div><div class="gr-item" data-gr="Hummus"><span class="gr-box"></span><span>Hummus</span></div><div class="gr-item" data-gr="Scorțișoară"><span class="gr-box"></span><span>Scorțișoară</span></div><div class="gr-item" data-gr="Cacao pudră (fără zahăr)"><span class="gr-box"></span><span>Cacao pudră (fără zahăr)</span></div><div class="gr-item" data-gr="Condimente, usturoi, ierburi"><span class="gr-box"></span><span>Condimente, usturoi, ierburi</span></div>
+        <button class="ghost-btn" id="grReset" style="margin-top:14px;">Golește bifele</button>
+        <div class="hint">Atinge un produs când l-ai pus în coș. Bifele rămân pe telefonul tău.</div>
+      </div>
+
+      <div class="card" data-fseg-card="sweet">
+        <div class="card-title">Deserturi fără zahăr · 18 rețete</div>
+        <div class="dessert-card"><div class="dessert-name">Clătite proteice cu banană</div><div class="dessert-ing">1 banană zdrobită + 2 ouă + o mână de ovăz — amesteci și le faci la tigaie antiaderentă.</div></div><div class="dessert-card"><div class="dessert-name">Iaurt cu banană și ovăz</div><div class="dessert-ing">Iaurt natural + banană + ovăz + scorțișoară.</div></div><div class="dessert-card"><div class="dessert-name">Biluțe din banană, ovăz și cacao</div><div class="dessert-ing">Banană pasată + ovăz + cacao pudră — amesteci la blender, faci biluțe și le ții 30 min la frigider.</div></div><div class="dessert-card"><div class="dessert-name">Măr fiert cu scorțișoară</div><div class="dessert-ing">Măr tăiat cuburi + scorțișoară + o lingură de apă — 10 min la foc mic, acoperit, apoi ovăz deasupra.</div></div><div class="dessert-card"><div class="dessert-name">Brânză dulce cu cacao</div><div class="dessert-ing">Brânză de vaci + cacao + scorțișoară + banană zdrobită pentru dulceață.</div></div><div class="dessert-card"><div class="dessert-name">Chia pudding</div><div class="dessert-ing">Semințe de chia + lapte + scorțișoară, peste noapte la frigider, dimineața fructe deasupra.</div></div><div class="dessert-card"><div class="dessert-name">Banană înghețată cu cacao</div><div class="dessert-ing">Felii de banană congelate, date prin cacao pudră.</div></div><div class="dessert-card"><div class="dessert-name">„Înghețată” de banană</div><div class="dessert-ing">2 banane congelate date la blender până devin cremoase. Poți adăuga cacao sau unt de arahide 100%.</div></div><div class="dessert-card"><div class="dessert-name">Pară fiartă cu scorțișoară</div><div class="dessert-ing">Pară tăiată în jumătăți, puțină apă și scorțișoară — 12 min la foc mic, acoperit, ovăz deasupra.</div></div><div class="dessert-card"><div class="dessert-name">Brioșe din ovăz și banană</div><div class="dessert-ing">2 banane + 2 ouă + 150 g ovăz + scorțișoară + un pumn de afine. În forme de brioșe, 20 min la 180°C.</div></div><div class="dessert-card"><div class="dessert-name">Prăjitură de ovăz cu mere</div><div class="dessert-ing">Ovăz + 2 ouă + mere rase + scorțișoară + nuci. În tavă, 25 min la 180°C. Tai pătrățele.</div></div><div class="dessert-card"><div class="dessert-name">Batoane din ovăz și curmale</div><div class="dessert-ing">Curmale pasate + ovăz — presezi în tavă, ții 1 oră la frigider, apoi tai batoane.</div></div><div class="dessert-card"><div class="dessert-name">Ciocolată caldă fără zahăr</div><div class="dessert-ing">Lapte cald + cacao pudră + scorțișoară + o curmală mixată pentru dulceață.</div></div><div class="dessert-card"><div class="dessert-name">Căpșuni cu iaurt și cacao</div><div class="dessert-ing">Căpșuni tăiate + iaurt natural + un praf de cacao și banană.</div></div><div class="dessert-card"><div class="dessert-name">Mousse de cacao cu banană</div><div class="dessert-ing">2 banane coapte + 2 linguri cacao — la blender, frigider 30 min. Cremos ca o mousse.</div></div><div class="dessert-card"><div class="dessert-name">Pepene / fructe de sezon</div><div class="dessert-ing">Cel mai simplu desert: un bol mare de fructe proaspete, reci, cu câteva frunze de mentă.</div></div><div class="dessert-card"><div class="dessert-name">Tartine dulci de orez expandat</div><div class="dessert-ing">Rondele de orez expandat + unt de arahide 100% + felii subțiri de banană + scorțișoară.</div></div><div class="dessert-card"><div class="dessert-name">Budincă de orez cu lapte</div><div class="dessert-ing">Orez fiert în lapte cu scorțișoară și coajă de lămâie, îndulcit doar cu stafide sau banană.</div></div>
+        <div class="hint">Dulceața vine doar din fructe — fără zahăr și fără miere.</div>
+      </div>
+    </section>
+
+    <!-- MONEY -->
+    <section class="view" id="view-money">
+      <div class="seg" id="moneySeg">
+        <button class="seg-btn active" data-seg="worth"><span class="sg-i" aria-hidden="true">💼</span>Avere</button>
+        <button class="seg-btn" data-seg="trading"><span class="sg-i" aria-hidden="true">📊</span>Trading</button>
+        <button class="seg-btn" data-seg="invest"><span class="sg-i" aria-hidden="true">🪙</span>Investiții</button>
+      </div>
+      <div class="card wh-card" data-seg-card="worth">
+        <div class="wh-glow"></div>
+        <div class="gd-btns"><button class="term-btn" id="amtEye" aria-pressed="false">👁 Ascunde sumele</button><button class="term-btn" data-act="vault">🏦 Seiful 3D</button></div>
+        <div class="wh-l">Avere netă totală</div>
+        <div class="wh-total" id="worthTotal">€0</div>
+        <div class="wh-chips" id="worthDelta"></div>
+        <div class="g-chart" id="worthChart" style="height:120px;margin-top:14px;"></div>
+        <div class="eq-axis"><span id="wcFrom"></span><span id="wcTo"></span></div>
+      </div>
+
+      <div class="card eth-card" data-seg-card="worth" id="ethCard">
+        <div id="ethBody"><div class="hint" style="margin-top:0;">Se încarcă prețul Ethereum…</div></div>
+      </div>
+
+      <div class="card" data-seg-card="worth" id="walletCard">
+        <div class="card-title">🦊 Portofelul tău Ethereum</div>
+        <div id="walletBody"></div>
+      </div>
+
+      <div class="card" data-seg-card="worth" id="ethNewsCard">
+        <div class="card-title">📰 Știri Ethereum</div>
+        <div id="ethNews"><div class="hint" style="margin-top:0;">Se încarcă știrile…</div></div>
+      </div>
+
+      <div class="card" data-seg-card="worth">
+        <div class="card-title">Unde sunt banii</div>
+        <div class="alloc">
+          <div class="donut-wrap"><svg id="donut" viewBox="0 0 120 120" width="120" height="120"></svg><div class="donut-c" id="donutC"></div></div>
+          <div class="alloc-legend" id="allocLegend"></div>
+        </div>
+        <div id="accRows"></div>
+      </div>
+
+      <div class="card" data-seg-card="worth">
+        <div class="card-title">Obiectiv</div>
+        <div class="goal-top">
+          <div><div class="goal-pct" id="goalPct">–</div><div class="goal-sub" id="goalSub">Setează un obiectiv de avere</div></div>
+          <div class="goal-in"><label>Țintă (€)</label><input type="number" id="goalInput" inputmode="decimal" placeholder="10000"></div>
+        </div>
+        <div class="goal-bar"><i id="goalBar" style="width:0%"></i></div>
+        <div class="goal-marks" id="goalMarks"></div>
+      </div>
+
+      <div class="card cp-card" data-seg-card="worth" id="accUpdCard">
+        <button class="cp-head" data-cp="upd" aria-expanded="false"><span class="cp-t">✏️ Actualizează soldurile</span><span class="cp-s" id="accUpdSub"></span><i class="cp-ch">▾</i></button>
+        <div class="cp-body" hidden>
+          <div id="accFields"></div>
+          <div class="acc-live" id="accLive"></div>
+          <button class="primary-btn" id="accSaveBtn">Salvează soldurile de azi</button>
+          <div class="hint">Treci valoarea în euro, nu cantitatea. Salvează o dată pe săptămână sau după fiecare schimbare mare, ca graficul să arate evoluția reală.</div>
+        </div>
+      </div>
+
+      <div class="card cp-card" data-seg-card="worth" id="accMgrCard">
+        <button class="cp-head" data-cp="mgr" aria-expanded="false"><span class="cp-t">⚙️ Conturile mele</span><span class="cp-s" id="accMgrSub"></span><i class="cp-ch">▾</i></button>
+        <div class="cp-body" hidden><div id="accMgr"></div></div>
+      </div>
+
+      <div class="card" data-seg-card="worth">
+        <div class="card-title">Istoric</div>
+        <button class="past-toggle hx-btn" data-hx="worth" data-label="istoricul soldurilor">Arată istoricul soldurilor ▾</button><div class="hx-body" data-hxb="worth" style="display:none;margin-top:10px;"><div id="worthHistory"></div></div>
+      </div>
+
+      <div class="card gold-only" data-seg-card="trading">
+        <div class="card-title">Știri economice</div>
+        <div class="nx" id="newsNext"></div>
+        <div class="day-pills" style="margin-top:12px;">
+          <button class="day-pill news-f active" data-nf="imp">Importante</button>
+          <button class="day-pill news-f" data-nf="high">Doar roșii</button>
+          <button class="day-pill news-f" data-nf="all">Toate</button>
+        </div>
+        <div id="newsList"></div>
+        <div class="news-meta" id="newsMeta"></div>
+        <a class="ghost-btn news-link" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Deschide Forex Factory ↗</a>
+      </div>
+
+
+      <div class="card mt5-card" data-seg-card="trading" id="mt5Card" style="display:none">
+        <div class="card-title">📊 Contul tău MT5</div>
+        <div id="mt5Body"><div class="hint" style="margin-top:0;">Se încarcă…</div></div>
+      </div>
+
+      <div class="card gold-card gold-only" data-seg-card="trading" id="tradingGoldCard">
+        <div class="card-title">🥇 Intrările pe aur acum</div>
+        <div id="tradingGoldActive"><div class="hint" style="margin-top:0;">Se încarcă…</div></div>
+      </div>
+
+      <div class="card" data-seg-card="trading">
+        <div class="card-title">Evoluția contului</div>
+        <div class="eq-head">
+          <div>
+            <div class="eq-bal" id="eqBal">€0.00</div>
+            <div class="eq-delta" id="eqDelta"></div>
+          </div>
+          <div class="eq-start">
+            <label>Sold pornire (€)</label>
+            <input type="number" id="eqStartInput" inputmode="decimal" placeholder="5">
+          </div>
+        </div>
+        <div class="eq-chart" id="eqChart"></div>
+        <div class="eq-axis"><span id="eqFrom"></span><span id="eqTo"></span></div>
+      </div>
+
+      <div class="card" data-seg-card="trading">
+        <div class="card-title">Calendar trading</div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" id="calPrev">‹</button>
+          <span class="cal-nav-label" id="calLabel"></span>
+          <button class="cal-nav-btn" id="calNext">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><span class="cal-dot loss"></span>pierdere</span>
+          <span><span class="cal-dot none"></span>fără tranzacții</span>
+          <span><span class="cal-dot win"></span>câștig</span>
+        </div>
+        <div class="cal-stats" id="calStats"></div>
+        <div class="today-pl" id="todayPl"></div>
+        <button class="ghost-btn" id="calDaysToggle">Vezi pe zile</button>
+        <div id="calDayList" style="display:none;margin-top:8px;"></div>
+      </div>
+
+      <div class="card" data-seg-card="trading">
+        <div class="card-title">Tranzacție nouă</div>
+        <div class="field-row"><label>Sumă investită (€)</label><input type="number" id="tradeAmt" inputmode="decimal" placeholder="0"></div>
+        <div class="field-row"><label>Lot</label><input type="number" id="tradeLot" inputmode="decimal" placeholder="ex. 0.10" step="0.01"></div>
+        <div class="field-row"><label>Preț intrare</label><input type="number" id="tradeEntry" inputmode="decimal" placeholder="ex. 1.0850" step="0.0001"></div>
+        <div class="field-row"><label>Rezultat ($, + sau -)</label><input type="number" id="tradeResult" inputmode="decimal" placeholder="0"></div>
+        <button class="primary-btn" id="tradeAddBtn">Adaugă tranzacție</button>
+        <button class="ghost-btn" id="tradeResetBtn">Resetează jurnalul de trading</button>
+        <div class="hint">Adaugi o tranzacție după ce ai închis-o: scrii suma investită și rezultatul (câștig sau pierdere).</div>
+      </div>
+
+      <div class="card" data-seg-card="trading">
+        <div class="card-title">Total câștig / pierdere</div>
+        <div class="trade-current">
+          <span class="trade-current-label">Rezultat total, toate tranzacțiile</span>
+          <span class="trade-current-num" id="tradeTotalAll">€0.00</span>
+        </div>
+        <div id="tradeMonthly"><div class="hint" style="margin-top:0;">Adaugă prima tranzacție ca să vezi rezultatul pe lună.</div></div>
+        <div style="margin-top:14px;"><button class="past-toggle hx-btn" data-hx="trades" data-label="ultimele tranzacții">Arată ultimele tranzacții ▾</button><div class="hx-body" data-hxb="trades" style="display:none;margin-top:10px;"><div id="tradeList"></div></div></div>
+      </div>
+
+      <div class="card" data-seg-card="invest">
+        <div class="card-title">Investiții pe termen lung</div>
+        <div class="invest-total">
+          <div class="invest-total-num" id="investTotal">€0</div>
+          <div class="invest-total-label">investit în total</div>
+        </div>
+        <div class="invest-streak" id="investStreak"></div>
+        <div class="field-row"><label>Sumă luna asta (€)</label><input type="number" id="investAmt" inputmode="decimal" value="500"></div>
+        <div class="profile-field" style="margin-bottom:10px;">
+          <label>Ce ai cumpărat (opțional)</label>
+          <input type="text" id="investNote" placeholder="ex. 60% ETF, 40% Bitcoin">
+        </div>
+        <button class="primary-btn" id="investSaveBtn">Salvează luna curentă</button>
+        <div class="invest-bars" id="investBars"></div>
+        <div style="margin-top:12px;"><button class="past-toggle hx-btn" data-hx="invest" data-label="istoricul investițiilor">Arată istoricul investițiilor ▾</button><div class="hx-body" data-hxb="invest" style="display:none;margin-top:10px;"><div id="investHistory"></div></div></div>
+        <div class="hint">Notează aici, o dată pe lună, cât ai pus deoparte. Nu e o recomandare de investiții.</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-gold">
+      <div class="card gold-card" id="goldTop"><div class="hint" style="margin-top:0;">Se încarcă analiza XAUUSD…</div></div>
+      <div class="gs-nav" id="goldSeg">
+        <button data-gs="plan" class="on">🧭 Plan</button>
+        <button data-gs="open">⚡ Deschise <span class="gs-cnt" id="openCnt"></span></button>
+        <button data-gs="live">📡 Live</button>
+        <button data-gs="chart">📐 Analiză</button>
+        <button data-gs="photo">📸 Poză</button>
+        <button data-gs="strat">🧪 Strategii</button>
+        <button data-gs="risk">🛡️ Risc</button>
+        <button data-gs="hist">📜 Istoric</button>
+      </div>
+      <div class="card" data-gsp="open" style="display:none;"><div id="openPane"><div class="hint" style="margin-top:0;">Se încarcă…</div></div></div>
+      <div class="card" data-gsp="photo" style="display:none;"><div id="photoPane"></div></div>
+      <div class="card gs-live" data-gsp="live" style="display:none;padding:0;">
+        <a class="tv-open" href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" rel="noopener">📈 Deschide în aplicația TradingView <span>contul tău · desenele tale ↗</span></a>
+        <div class="tv-full" id="goldLive"></div>
+      </div>
+      <div id="goldBox"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" id="view-top"><div id="topRoot"></div></section>
+
+    <section class="view" id="view-profile">
+      <div class="card prof-hero">
+        <div class="prof-glow"></div>
+        <div class="prof-av-ring" id="avatarBtn" role="button" aria-label="Schimbă poza">
+          <div id="avatarWrap"><div class="avatar-placeholder">👤</div></div>
+          <span class="prof-cam">📷</span>
+        </div>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+        <div class="prof-name" id="profHeroName">Profilul tău</div>
+        <div class="prof-sub" id="profHeroSub">By ZyP</div>
+        <div class="prof-chips" id="profChips"></div>
+        <button class="ghost-btn" id="profEditToggle" style="margin-top:14px;">✏️ Editează profilul</button>
+        <div class="prof-edit" id="profEdit" style="display:none;">
+          <div class="profile-field"><label>Nume</label><input type="text" id="profName" placeholder="Numele tău"></div>
+          <div class="prof-edit-row">
+            <div class="profile-field"><label>Înălțime (cm)</label><input type="number" id="profHeight" placeholder="178" inputmode="numeric"></div>
+            <div class="profile-field"><label>Vârstă</label><input type="number" id="profAge" placeholder="27" inputmode="numeric"></div>
+          </div>
+          <div class="hint" style="margin-top:0;">Se salvează automat. Atinge poza de sus ca s-o schimbi.</div>
+          <div class="prof-tools">
+            <input type="file" id="importFile" accept="application/json,.json" style="display:none;">
+            <button class="ghost-btn" id="importBtn">📥 Încarcă o copie salvată (backup)</button>
+            <button class="ghost-btn" id="exportBtn">📤 Descarcă o copie a datelor (backup)</button>
+            <button class="ghost-btn" id="logoutBtn" style="color:var(--danger);">Ieși din cont</button>
+            <button class="ghost-btn" id="delAccBtn" style="color:var(--danger);border-color:color-mix(in srgb, var(--danger) 40%, transparent);">❌ Șterge contul definitiv</button>
+            <button class="ghost-btn" id="resetAllBtn" style="color:var(--danger);border-color:color-mix(in srgb, var(--danger) 40%, transparent);">🗑️ Resetează tot (de la zero)</button>
+            <div class="hint" id="toolsMsg" style="margin-top:0;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="reportCard">
+        <div class="card-title">📊 Raport săptămânal</div>
+        <div class="rp-nav">
+          <button class="rp-arrow" id="rpPrev">‹</button>
+          <div class="rp-week" id="rpWeek">Săptămâna asta</div>
+          <button class="rp-arrow" id="rpNext">›</button>
+        </div>
+        <div id="rpBody"></div>
+      </div>
+
+      <div class="card" id="notifCard">
+        <div class="card-title">Notificări</div>
+        <div class="nt-status" id="ntStatus">Se verifică…</div>
+        <button class="primary-btn" id="ntEnable" style="display:none;">🔔 Activează notificările</button>
+        <button class="ghost-btn" id="ntTest" style="display:none;">Trimite o notificare de test pe telefon</button>
+        <div id="ntSubWrap" style="display:none;margin-top:12px;">
+          <textarea id="ntSub" readonly rows="4" class="nt-code"></textarea>
+          <button class="ghost-btn" id="ntCopy">📋 Copiază codul</button>
+        </div>
+        <div class="hint" id="ntHint"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Statistici</div>
+        <div class="stat-grid" id="statGrid"></div>
+      </div>
+
+      <div class="card" id="badgeCard">
+        <div class="card-title">🏅 Insignele mele</div>
+        <div class="badge-count" id="badgeCount"></div>
+        <div class="bg-next" id="badgeNext"></div>
+        <div class="bg-grid" id="badgeGrid"></div>
+        <div class="hint">O insignă câștigată rămâne a ta. Insignele se țin pe acest telefon.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Greutate</div>
+        <div class="weight-now">
+          <div class="weight-now-num" id="weightNow">–</div>
+          <div class="weight-now-delta" id="weightDelta"></div>
+        </div>
+        <svg class="sparkline" id="weightSpark" viewBox="0 0 300 110" preserveAspectRatio="none" width="100%" height="110"></svg>
+        <div style="margin-top:10px;"><button class="past-toggle hx-btn" data-hx="weight" data-label="istoricul greutății">Arată istoricul greutății ▾</button><div class="hx-body" data-hxb="weight" style="display:none;margin-top:10px;"><div id="weightHistory"></div></div></div>
+        <div class="hint">Se completează automat din fila „Azi”, când notezi greutatea acolo.</div>
+      </div>
+
+      <div class="card" id="bodyCard">
+        <div class="card-title">Corp: grăsime și masă musculară</div>
+        <div id="bodyRoot"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Poze de progres</div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+          <div class="card" id="legalCard">
+        <div class="card-title">ℹ️ Important</div>
+        <details style="margin:0 0 10px;"><summary class="legal-sum">🔒 Confidențialitate (pe scurt)</summary>
+        <div class="hint" style="margin:8px 0 0;"><b>Contul tău:</b> salvăm emailul cu care ți-ai făcut cont și datele pe care le scrii în aplicație (obiceiuri, greutate, antrenamente, poze, setări de notificări). Nu cerem numele real. Datele tale private le vezi doar tu. <b>Ce se vede public:</b> dacă intri în clasament sau în chat, numele de utilizator ales, poza de profil sau avatarul, descrierea, nivelul, punctele și mesajele tale se văd de toți cei care folosesc aplicația. <b>Prieteni și locație:</b> locația ta se vede doar dacă o pornești tu și doar de prietenii cărora alegi să le-o arăți. E aproximativă (cam 100 m), se trimite doar cât aplicația e deschisă și dispare după 30 de minute. O oprești oricând din butonul 🙈 de pe hartă. <b>Blocare:</b> poți bloca pe oricine; persoana blocată nu te mai poate adăuga și nu îți mai vede profilul. <b>Servicii folosite:</b> datele din cont stau la Supabase, serviciul care ține baza de date. Harta e desenată de OpenStreetMap și CARTO, care primesc doar zona de hartă afișată, nu cine ești. Dacă folosești partea de Bani, prețurile și știrile vin de la servicii publice de internet, iar adresa publică de portofel, dacă o scrii, e trimisă unui astfel de serviciu ca să citească soldul. Clipurile cu exerciții se deschid de pe un site de video extern. <b>Notificări:</b> folosesc un cod al telefonului, salvat în contul tău; le oprești oricând din setările telefonului. <b>Ștergerea datelor:</b> poți descărca tot din „Descarcă o copie a datelor” și poți șterge contul definitiv din Profil → „Editează profilul” → „Șterge contul definitiv”, oricând. Nu vindem datele tale. <b>Vârstă:</b> aplicația e pentru persoane de cel puțin 16 ani.</div></details>
+        <div class="hint" style="margin:0;">By ZyP e o aplicație de organizare și motivație. Nu oferă sfaturi medicale, nutriționale sau financiare. Programele de antrenament, mesele și suplimentele sunt orientative: dacă ai probleme de sănătate, iei medicamente sau ești însărcinată, vorbește întâi cu medicul. <span class="mod-money-txt">Informațiile despre bani și criptomonede nu sunt recomandări de investiții, iar valorile pot scădea.</span> Datele tale se salvează în contul tău și pe telefonul tău.</div>
+      </div>
+          <div class="card" id="prefCard">
+        <details><summary class="card-title" style="cursor:pointer;list-style:none;margin:0;">⚙️ Personalizează aplicația <span style="display:block;font-weight:500;font-size:.7em;opacity:.7;margin-top:4px;">apasă ca să schimbi ce vezi în aplicație</span></summary>
+        <div class="hint" style="margin:10px 0 10px;">Alege ce vrei să vezi. Poți schimba oricând.</div>
+        <div id="prefList"></div>
+        <div class="hint" style="margin:14px 0 8px;font-weight:700;color:var(--text);">Obiceiuri de bifat zilnic</div>
+        <div id="prefHabits"></div>
+        <button class="onb-skip" id="prefGuide" style="display:block;margin:6px 0 0;">Vezi din nou ghidul de pornire</button>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <button class="tab active" data-view="today"><span class="ic">✓</span>Azi</button>
+      <button class="tab" data-view="sport"><span class="ic">🏃</span>Sport</button>
+      <button class="tab" data-view="food"><span class="ic">🍳</span>Mâncare</button>
+      <button class="tab" data-view="money"><span class="ic">📈</span>Bani</button>
+      <button class="tab" data-view="gold"><span class="ic">🥇</span>Aur</button>
+      <button class="tab" data-view="top"><span class="ic">🏆</span>Top</button>
+      <button class="tab" data-view="profile"><span class="ic">👤</span>Profil</button>
+    </div>
+  </nav>
+</div>
+
+
+<div id="syncBanner" style="display:none;position:fixed;left:12px;right:74px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:30;text-align:center;pointer-events:none;">
+  <span style="background:var(--gold);color:var(--accent-ink);font-size:12px;font-weight:700;line-height:1.3;padding:6px 14px;border-radius:16px;display:inline-block;">Fără legătură la cont: datele se salvează doar pe acest telefon</span>
+</div>
+
+<script src="core.js?v=2"></script>
+<script src="cloud.js?v=4"></script>
+<script src="main.js?v=23"></script>
+<script src="notify.js?v=6"></script>
+<script src="auth-ui.js?v=3"></script>
+<script src="onboarding.js?v=9"></script>
+<script src="admin.js?v=2"></script>
+<script src="leaflet.js?v=1"></script>
+<script src="friends.js?v=8"></script>
+<script src="avatar.js?v=11"></script>
+<script src="community.js?v=15"></script>
+<script src="music.js?v=5"></script>
+  <script src="fit.js?v=2"></script>
+</body>
+</html>
